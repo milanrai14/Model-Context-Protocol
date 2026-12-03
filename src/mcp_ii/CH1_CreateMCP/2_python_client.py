@@ -22,3 +22,8 @@ mcp_server_script = os.path.join(
 print("Starting MCP server from script: ", mcp_server_script)
 
 #Create server parameters
+server_params = StdioServerParameters(
+    command="python", 
+    args=[str(mcp_server_script)], 
+    env={}
+)
