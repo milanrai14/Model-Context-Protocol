@@ -19,3 +19,7 @@ def process():
     #Simulate processing the fetched data
     '''You can perfrom some data transformation here'''
     return {"processed_data": "Data has been processed!."}
+
+if __name__ == "__main__":
+    #Run the MCP server
+    mcp.run(transport="stdio")
