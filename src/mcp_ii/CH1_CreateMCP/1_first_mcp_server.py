@@ -11,3 +11,11 @@ def fetch():
     #Simulate fetching data from a source 
     '''You can make some API calls here or fetch data from database'''
     return {"data": "Hello, MCP"}
+
+@mcp.tool()
+def process(): 
+    '''Use this tool to process the fetched data.'''
+
+    #Simulate processing the fetched data
+    '''You can perfrom some data transformation here'''
+    return {"processed_data": "Data has been processed!."}
