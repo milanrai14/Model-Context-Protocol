@@ -1,4 +1,5 @@
 import os 
+import asyncio
 from mcp.client.stdio import stdio_client
 from mcp import ClientSession, StdioServerParameters, Client
 
@@ -27,3 +28,16 @@ server_params = StdioServerParameters(
     args=[str(mcp_server_script)], 
     env={}
 )
+
+#Create a client session
+async def main(): 
+    async with stdio_client(server_params) as (read, write): 
+        async with ClientSession(read, write) as session: 
+            await session.initialize()
+            # Fetch the tools 
+            tools = await session.list_tools()
+            print("Availabe tools: ", tools)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
