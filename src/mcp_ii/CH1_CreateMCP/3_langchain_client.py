@@ -8,10 +8,25 @@ mcp_server_script = os.path.join(
     "1_first_mcp_server_stdio.py"
 )
 
-#path to the virtual environment 
-venv_path = os.path.join((os.path.dirname(os.path.dirname(os.path.abspath(__path__)))), ".venv")
+# Path to the current Python file's directory
+current_dir = os.path.dirname(os.path.abspath(__file__))
 
+# Path to the repository root
+project_root = os.path.dirname(
+    os.path.dirname(
+        os.path.dirname(current_dir)
+    )
+)
 
+# Path to the shared virtual environment
+venv_path = os.path.join(project_root, ".venv")
+
+# Path to the Python executable inside the virtual environment
+python_path = os.path.join(
+    venv_path,
+    "Scripts",
+    "python.exe"
+)
 
 async def main():
     #Create an instance of the MultiServerMCPClient
@@ -22,7 +37,7 @@ async def main():
     {
         "data_fetch_mcp_stdio ": {
             "transport": "stdio", 
-            "command": r"C:\Users\user\OneDrive\Desktop\MCP II\.venv\Scripts\python.exe", 
+            "command": python_path, 
             "args": [str(mcp_server_script)]
         }
     }
