@@ -32,6 +32,12 @@ async def main():
         for tool in tools:
             print(tool.name)
 
+        #Search the tool
+        search_tool = next(tool for tool in tools if tool.name == "search")
+
+        result = await search_tool.ainvoke({"query": "What is the capitall of france?"})
+        print("Tool result: ", result)
+
 
 if __name__ == "__main__":
     asyncio.run(main())
