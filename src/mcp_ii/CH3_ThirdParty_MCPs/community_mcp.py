@@ -33,7 +33,9 @@ async def main():
             print(tool.name)
 
         #Search the tool
-        search_tool = next(tool for tool in tools if tool.name == "search")
+        # search_tool = next(tool for tool in tools if tool.name == "search")
+        search_tool = tools[0]
+        print("search tool: ", search_tool)
 
         result = await search_tool.ainvoke({"query": "What is the capitall of france?"})
         print("Tool result: ", result)
