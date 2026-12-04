@@ -1,7 +1,7 @@
 import os 
 import asyncio
 from mcp.client.stdio import stdio_client
-from mcp import ClientSession, StdioServerParameters, Client
+from mcp import ClientSession, StdioServerParameters
 
 #ClientSession : ClientSession manages the communication sesssion between an MCP Client and an MCP Server
 #StdioServerParameters: StdioServerParameters defines hoe to launch and congigure an MCP server using standard input and standard output (STDIO) and it tells the client which server program to execute and how to execute it.
