@@ -13,12 +13,12 @@ def fetch():
     return {"data": "Hello, MCP"}
 
 @mcp.tool()
-def process(): 
+def process(path: str): 
     '''Use this tool to process the fetched data.'''
 
     #Simulate processing the fetched data
     '''You can perfrom some data transformation here'''
-    return {"processed_data": "Data has been processed!."}
+    return {"processed_data": f"Data has been processed at path: {path}"}
 
 if __name__ == "__main__":
     #Run the MCP server
