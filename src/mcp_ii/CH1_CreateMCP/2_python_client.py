@@ -39,7 +39,8 @@ async def main():
             print("Availabe tools: ", tools)
 
             # use fetch tool 
-            
+            result = await session.call_tool("process", arguments={"path": '/path/to/data'})
+            print("Result: ",result)
 
 
 if __name__ == "__main__":
