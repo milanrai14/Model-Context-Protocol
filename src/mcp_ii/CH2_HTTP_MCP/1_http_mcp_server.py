@@ -6,14 +6,14 @@ mcp = FastMCP()
 
 
 @mcp.tool()
-async def fetch(): 
+async def fetch_http(): 
     '''Use this tool to fetch data from a source.'''
     #Simulate fetching data from a source 
     '''You can make some API calls here or fetch data from database'''
     return {"data": "Hello, MCP"}
 
 @mcp.tool()
-async def process(path: str): 
+async def process_http(path: str): 
     '''Use this tool to process the fetched data.'''
 
     #Simulate processing the fetched data
