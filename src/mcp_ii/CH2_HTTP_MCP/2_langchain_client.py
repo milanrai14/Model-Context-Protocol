@@ -1,7 +1,12 @@
-from langchain_mcp_adapters.client import MultiServerMCPClient 
-# MultiServerMCPClinet is a class from LangChain MCP Adapters that allows our langChain or LangGraph to connect to multiple MCP servers through a single clinet interface.
+
+from langchain.mcp import MCPAdapter
 import asyncio
-import os 
+import os
+import sys
+
+# MCPAdapter is a class from LangChain that allows LangChain
+# or LangGraph to connect to multiple MCP servers through one client interface.
+
 
 mcp_server_script = os.path.join(
     os.path.dirname(os.path.abspath(__file__)),
@@ -28,34 +33,38 @@ python_path = os.path.join(
     "python.exe"
 )
 
+
 async def main():
-    #Create an instance of the MultiServerMCPClient
-    client = MultiServerMCPClient(
 
-    #MCP Server Config (JSON)
+    # Create an instance of the MCPAdapter
+    client = MCPAdapter(
 
-    {
-        "data_fetch_mcp_stdio  ": {
-            "transport": "stdio", 
-            "command": python_path, 
-            "args": [str(mcp_server_script)]
-        }, 
-        "data_fetch_mcp_http": {
-            "transport": "streamable-http", 
-            "url": "https://localhost:8050/mcp"
+        # MCP Server Configuration
+        {
+            "mcpServers": {
+                "data_fetch_mcp_stdio": {
+                    "command": python_path,
+                    "args": [str(mcp_server_script)]
+                },
+
+                "data_fetch_mcp_http": {
+                    "url": "http://127.0.0.1:8060/mcp"
+                }
+            }
         }
-    }
 
     )
 
-    #list the tools 
-    tools = await client.get_tools()
-    print("Availabel tools: ", tools)
+    # Connect to the MCP servers and list the tools
+    async with client:
 
-    for tool in tools: 
-        print(tool.name)
+        tools = await client.list_tools()
+
+        print("Available tools: ", tools)
+
+        for tool in tools:
+            print(tool.name)
 
 
 if __name__ == "__main__":
-    asyncio.run(main()) 
-
+    asyncio.run(main())
