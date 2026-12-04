@@ -35,10 +35,14 @@ async def main():
     #MCP Server Config (JSON)
 
     {
-        "data_fetch_mcp_s ": {
+        "data_fetch_mcp_stdio  ": {
             "transport": "stdio", 
             "command": python_path, 
             "args": [str(mcp_server_script)]
+        }, 
+        "data_fetch_mcp_http": {
+            "transport": "streamable-http", 
+            "url": "https://localhost:8050/mcp"
         }
     }
 
