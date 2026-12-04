@@ -1,7 +1,12 @@
 from langchain_mcp_adapters.client import MultiServerMCPClient 
 # MultiServerMCPClinet is a class from LangChain MCP Adapters that allows our langChain or LangGraph to connect to multiple MCP servers through a single clinet interface.
 import asyncio
+import os 
 
+mcp_server_script = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "1_first_mcp_server_stdio.py"
+)
 
 async def main():
     #Create an instance of the MultiServerMCPClient
