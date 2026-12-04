@@ -1,8 +1,37 @@
-{
-    "mcpServers": {
-        "ddg-search": {
-            "command": "uvx", 
-            "args": ["duckduckgo-mcp-server"]
+from langchain.mcp import MCPAdapter
+import asyncio
+import os
+import sys
+
+
+async def main():
+
+    # Create an instance of the MCPAdapter
+    client = MCPAdapter(
+
+        # MCP Server Configuration
+        {
+            "mcpServers": {
+                "data_fetch_mcp_stdio": {
+                    "command": "uvx",
+                    "args": ["duckduckgo-mcp-server"]
+                },
+            }
         }
-    }
-}
+
+    )
+
+    # Connect to the MCP servers and list the tools
+    async with client:
+
+        tools = await client.list_tools()
+
+        print("Available tools: ", tools)
+        print("Total tools: ", len(tools))
+
+        for tool in tools:
+            print(tool.name)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
