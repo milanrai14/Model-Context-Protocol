@@ -42,10 +42,10 @@ async def main():
         # MCP Server Configuration
         {
             "mcpServers": {
-                "data_fetch_mcp_stdio": {
-                    "command": python_path,
-                    "args": [str(mcp_server_script)]
-                },
+                # "data_fetch_mcp_stdio": {
+                #     "command": python_path,
+                #     "args": [str(mcp_server_script)]
+                # },
 
                 "data_fetch_mcp_http": {
                     "url": "http://127.0.0.1:8060/mcp"
