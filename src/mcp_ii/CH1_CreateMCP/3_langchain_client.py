@@ -23,7 +23,7 @@ async def main():
         "data_fetch_mcp_stdio ": {
             "transport": "stdio", 
             "command": r"C:\Users\user\OneDrive\Desktop\MCP II\.venv\Scripts\python.exe", 
-            "args": [r"C:\Users\user\OneDrive\Desktop\MCP II\src\mcp_ii\CH1_CreateMCP\1_first_mcp_server_stdio.py"]
+            "args": [str(mcp_server_script)]
         }
     }
 
