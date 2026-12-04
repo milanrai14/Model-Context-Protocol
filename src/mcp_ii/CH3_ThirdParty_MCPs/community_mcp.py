@@ -8,17 +8,18 @@ async def main():
 
     # Create an instance of the MCPAdapter
     client = MCPAdapter(
-
-        # MCP Server Configuration
         {
             "mcpServers": {
                 "data_fetch_mcp_stdio": {
                     "command": "uvx",
-                    "args": ["duckduckgo-mcp-server"]
+                    "args": [
+                        "--from",
+                        "duckduckgo-mcp-server[browser]",
+                        "duckduckgo-mcp-server"
+                    ]
                 },
             }
         }
-
     )
 
     # Connect to the MCP servers and list the tools
