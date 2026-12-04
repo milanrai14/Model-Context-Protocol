@@ -8,6 +8,11 @@ mcp_server_script = os.path.join(
     "1_first_mcp_server_stdio.py"
 )
 
+#path to the virtual environment 
+venv_path = os.path.join((os.path.dirname(os.path.dirname(os.path.abspath(__path__)))), ".venv")
+
+
+
 async def main():
     #Create an instance of the MultiServerMCPClient
     client = MultiServerMCPClient(
