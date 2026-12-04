@@ -23,6 +23,9 @@ async def main():
     tools = await client.get_tools()
     print("Availabel tools: ", tools)
 
+    for tool in tools: 
+        print(tool.name)
+
 
 if __name__ == "__main__":
     asyncio.run(main()) 
