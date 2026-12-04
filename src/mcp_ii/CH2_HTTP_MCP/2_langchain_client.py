@@ -48,7 +48,7 @@ async def main():
                 },
 
                 "data_fetch_mcp_http": {
-                    "url": "http://127.0.0.1:806 0/mcp"
+                    "url": "http://127.0.0.1:8060/mcp"
                 }
             }
         }
