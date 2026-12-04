@@ -38,6 +38,9 @@ async def main():
             tools = await session.list_tools()
             print("Availabe tools: ", tools)
 
+            # use fetch tool 
+            
+
 
 if __name__ == "__main__":
     asyncio.run(main())
