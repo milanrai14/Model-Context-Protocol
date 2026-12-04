@@ -70,13 +70,13 @@ mcp-ii/
 │       │   ├── pyproject.toml
 │       │   ├── README.md
 │       │   └── src/
-│       │       └── agentic_terminal/
-│       │           ├── __init__.py
-│       │           ├── main.py
-│       │           └── tools.py
-│       │
-│       └── Notes/
-│           └── MCP-Masterclass.png
+│               └── agentic_terminal/
+│                   ├── __init__.py
+│                   ├── main.py
+│                   └── tools.py
+│       
+│       
+│           
 │
 ├── pyproject.toml
 ├── uv.lock
