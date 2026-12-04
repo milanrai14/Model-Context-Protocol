@@ -13,9 +13,12 @@ async def main():
                 "data_fetch_mcp_stdio": {
                     "command": "uvx",
                     "args": [
-                        "--from",
+                        "--refresh",
+                        "--with",
                         "duckduckgo-mcp-server[browser]",
-                        "duckduckgo-mcp-server"
+                        "duckduckgo-mcp-server",
+                        "--search-backend",
+                        "curl"
                     ]
                 },
             }
@@ -38,8 +41,12 @@ async def main():
         search_tool = tools[0]
         print("search tool: ", search_tool)
 
-        result = await search_tool.ainvoke({"query": "What is the capitall of france?"})
-        print("Tool result: ", result)
+    result = await search_tool.ainvoke({
+        "query": "What is the capital of France?",
+        "max_results": 5
+    })
+
+    print("Tool result:", result)
 
 
 if __name__ == "__main__":
