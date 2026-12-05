@@ -26,3 +26,11 @@ async def main():
     print(f"Total Available tool: {len(tools)}")
     for tool in tools: 
         print("Available tool: ", tool.name)
+
+    tool_search = [tool for tool in tools if tool.name == "tavily_search"][0]
+    result = await tool_search.ainvoke({"query": "What is the capital city of Nepal?"})
+    print("Tool result: ", result)
+
+
+if __name__ == "__main__": 
+    asyncio.run(main())
