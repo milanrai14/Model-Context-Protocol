@@ -22,3 +22,22 @@ def bash(command: str):
 
     except subprocess.CalledProcessError as e:
         return e.stderr.decode("utf-8")
+
+@mcp.tool()
+def python_code(code: str):
+    """This function will execute Python code and return the output."""
+
+    import subprocess
+
+    try:
+        result = subprocess.run(
+            ['python', '-c', code],
+            check=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE
+        )
+
+        return result.stdout.decode('utf-8')
+
+    except subprocess.CalledProcessError as e:
+        return e.stderr.decode('utf-8')
