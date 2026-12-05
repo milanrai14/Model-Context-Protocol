@@ -81,3 +81,12 @@ def grep(pattern: str, file: str):
     )
 
     print(result.stdout)
+
+@mcp.tool()
+def read_file(file: str):
+    """This function will read the contents of a file and return it as a string."""
+    try:
+        with open(file, 'r') as f:
+            return f.read()
+    except Exception as e:
+        return str(e)
