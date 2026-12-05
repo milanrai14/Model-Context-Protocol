@@ -100,3 +100,15 @@ def write_file(file:str, content:str):
         return f"Content written to {file} successfully."
     except Exception as e:
         return str(e)
+
+@mcp.tool()   
+def create_folder(folder:str):
+    '''This function will create a folder with the given name. If the folder already exists, it will return a message indicating that the folder already exists.'''
+    import os
+    try:
+        os.makedirs(folder)
+        return f"Folder '{folder}' created successfully."
+    except FileExistsError:
+        return f"Folder '{folder}' already exists."
+    except Exception as e:
+        return str(e)
