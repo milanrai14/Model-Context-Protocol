@@ -90,3 +90,13 @@ def read_file(file: str):
             return f.read()
     except Exception as e:
         return str(e)
+
+@mcp.tool()
+def write_file(file:str, content:str):
+    '''This function will write the given content to a file. If the file does not exist, it will be created.'''
+    try:
+        with open(file, 'w') as f:
+            f.write(content)
+        return f"Content written to {file} successfully."
+    except Exception as e:
+        return str(e)
