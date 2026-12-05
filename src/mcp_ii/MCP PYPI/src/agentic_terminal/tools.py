@@ -112,3 +112,20 @@ def create_folder(folder:str):
         return f"Folder '{folder}' already exists."
     except Exception as e:
         return str(e)
+
+
+
+@mcp.tool()
+def delete_folder(folder:str):
+    '''This function will delete a folder with the given name. If the folder does not exist, it will return a message indicating that the folder does not exist.'''
+    import shutil
+    import os
+    try:
+        if os.path.exists(folder):
+            shutil.rmtree(folder)
+            return f"Folder '{folder}' deleted successfully."
+        else:
+            return f"Folder '{folder}' does not exist."
+    except Exception as e:
+        return str(e)
+    
