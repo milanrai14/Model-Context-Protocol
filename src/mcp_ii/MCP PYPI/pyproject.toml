@@ -1,0 +1,20 @@
+
+[project]
+name = "agentic-terminal"
+version = "0.1.0"
+description = "An MCP server that provides terminal capabilities to AI agents."
+readme = "README.md"
+authors = [
+    { name = "Milan Rai", email = "milanraii014@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+ 
+]
+
+[project.scripts]
+mcp-pypi = "mcp_pypi:main"
+
+[build-system]
+requires = ["uv_build>=0.12.21,<0.13.0"]
+build-backend = "uv_build"
