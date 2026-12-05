@@ -67,3 +67,17 @@ def glob(pattern: str):
 
     import glob
     return glob.glob(pattern)
+
+@mcp.tool()
+def grep(pattern: str, file: str):
+    """Search for a pattern in a file and return matching lines."""
+
+    import subprocess
+
+    result = subprocess.run(
+        ['findstr', pattern, file],
+        stdout=subprocess.PIPE,
+        text=True
+    )
+
+    print(result.stdout)
