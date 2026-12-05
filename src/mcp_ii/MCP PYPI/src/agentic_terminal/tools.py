@@ -41,3 +41,22 @@ def python_code(code: str):
 
     except subprocess.CalledProcessError as e:
         return e.stderr.decode('utf-8')
+
+@mcp.tool()
+def python_file(file: str):
+    """This function will execute a Python file and return the output."""
+
+    import subprocess
+
+    try:
+        result = subprocess.run(
+            ['python', file],
+            check=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE
+        )
+
+        return result.stdout.decode('utf-8')
+
+    except subprocess.CalledProcessError as e:
+        return e.stderr.decode('utf-8')
