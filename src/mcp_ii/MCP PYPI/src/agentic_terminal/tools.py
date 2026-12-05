@@ -60,3 +60,10 @@ def python_file(file: str):
 
     except subprocess.CalledProcessError as e:
         return e.stderr.decode('utf-8')
+
+@mcp.tool()
+def glob(pattern: str):
+    """Return a list of files that match the given pattern."""
+
+    import glob
+    return glob.glob(pattern)
