@@ -20,3 +20,9 @@ async def main():
             }
         }
     )
+
+    #list the tools 
+    tools = await client.list_tools()
+    print(f"Total Available tool: {len(tools)}")
+    for tool in tools: 
+        print("Available tool: ", tool.name)
