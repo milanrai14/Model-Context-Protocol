@@ -13,8 +13,11 @@ dependencies = [
 ]
 
 [project.scripts]
-mcp-pypi = "agentic_terminal:main"
+agentic_terminal = "agentic_terminal:main"
 
 [build-system]
 requires = ["uv_build>=0.12.21,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.setuptools.packages.find]
+where = ["src"]
