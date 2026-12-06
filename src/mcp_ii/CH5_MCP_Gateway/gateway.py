@@ -1,3 +1,19 @@
 from fastmcp import FastMCP
-
+import asyncio
 mcp = FastMCP()
+
+
+@mcp.tool()
+async def fetch(): 
+    '''Use this tool to fetch data from a source.'''
+    #Simulate fetching data from a source 
+    '''You can make some API calls here or fetch data from database'''
+    return {"data": "Hello, MCP"}
+
+@mcp.tool()
+async def process(path: str): 
+    '''Use this tool to process the fetched data.'''
+
+    #Simulate processing the fetched data
+    '''You can perfrom some data transformation here'''
+    return {"processed_data": f"Data has been processed at path: {path}"}
