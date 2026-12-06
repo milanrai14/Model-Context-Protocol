@@ -41,26 +41,27 @@ terminal_proxy = create_proxy(
     {
         "mcpServers": {
             "agentic_terminal": {
-                "command": "uvx",
-                "args": ["agentic-terminal"]
+                "command": r"C:\Users\user\OneDrive\Desktop\MCP II\.venv\Scripts\agentic-terminal.exe",
+                "args": []
             }
         }
     }
 )
 
+
 mcp.mount(terminal_proxy)
 
 async def list_all_tools():
-    tools = await mcp.get_tools()
+    tools = await mcp.list_tools()
 
     print(f"\nTotal tools: {len(tools)}")
     print("\nAvailable tools:")
 
-    for index, (name, tool) in enumerate(tools.items(), start=1):
-        print(f"{index}. {name}")
-
+    for index, tool in enumerate(tools, start=1):
+        print(f"{index}. {tool.name}")
+        print(f"   Description: {tool.description}")
 
 if __name__ == "__main__": 
     asyncio.run(list_all_tools())
     #Run the MCP Server
-    mcp.run(transport="streamable-http", host="0.0.0.0", port=8070)
+    mcp.run(transport="streamable-http", host="0.0.0.0", port=8080)
