@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.scripts]
-mcp-ii = "mcp_ii:main"
+m = "mcp_ii:main"
 
 [build-system]
 requires = ["uv_build>=0.12.21,<0.13.0"]
