@@ -36,3 +36,9 @@ mcp.mount(
         }
     })
 )
+
+
+
+if __name__ == "__main__": 
+    #Run the MCP Server
+    mcp.run(transport="stdio")
