@@ -8,6 +8,23 @@ resolution-markers = [
     "python_full_version < '3.14'",
 ]
 
+[manifest]
+members = [
+    "agentic-terminal",
+    "mcp-ii",
+]
+
+[[package]]
+name = "agentic-terminal"
+version = "0.1.0"
+source = { editable = "src/mcp_ii/MCP PYPI" }
+dependencies = [
+    { name = "fastmcp" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "fastmcp", specifier = ">=4.2.6" }]
+
 [[package]]
 name = "aiofile"
 version = "3.12.3"
