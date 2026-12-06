@@ -50,8 +50,17 @@ terminal_proxy = create_proxy(
 
 mcp.mount(terminal_proxy)
 
+async def list_all_tools():
+    tools = await mcp.get_tools()
+
+    print(f"\nTotal tools: {len(tools)}")
+    print("\nAvailable tools:")
+
+    for index, (name, tool) in enumerate(tools.items(), start=1):
+        print(f"{index}. {name}")
 
 
 if __name__ == "__main__": 
+    asyncio.run(list_all_tools())
     #Run the MCP Server
     mcp.run(transport="streamable-http", host="0.0.0.0", port=8070)
