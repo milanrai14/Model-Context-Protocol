@@ -104,7 +104,7 @@ Model-Context-Protocol/
 - Integrating Tavily for web search capabilities.
 - Understanding third-party MCP integration patterns.
 
-### CH-4: PyPI MCP – Python Packaging
+### CH-4:  MCP PYPI – Python Packaging
 
 - Organizing reusable Python packages.
 - Creating package configurations with `pyproject.toml`.
@@ -116,13 +116,6 @@ Model-Context-Protocol/
 - Exploring centralized MCP gateway architecture.
 - Managing multiple MCP tools and integrations.
 - Understanding tool orchestration patterns.
-
-### CH-6: MCP with Docker – Deployment
-
-- Containerizing MCP applications.
-- Managing application dependencies.
-- Organizing Docker-based deployment environments.
-- Exploring production-oriented deployment patterns.
 
 ## MCP Inspector
 
