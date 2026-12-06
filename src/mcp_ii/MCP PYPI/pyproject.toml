@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.scripts]
-agentic_terminal = "agentic_terminal:main"
+agentic_terminal = "agentic_terminal.main:main"
 
 [build-system]
 requires = ["uv_build>=0.12.21,<0.13.0"]
