@@ -32,7 +32,7 @@ mcp.mount(
 mcp.mount(
     FastMCP.as_proxy({
         "mcpServer": {
-            "agentic_terminal": {"command":"uvx", "args": ["agentic-terminal-mcp-server"]}
+            "agentic_terminal": {"command":"uvx", "args": ["agentic-terminal"]}
         }
     })
 )
