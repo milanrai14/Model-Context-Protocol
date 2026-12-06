@@ -41,13 +41,12 @@ terminal_proxy = create_proxy(
     {
         "mcpServers": {
             "agentic_terminal": {
-                "command": r"C:\Users\user\OneDrive\Desktop\MCP II\.venv\Scripts\agentic-terminal.exe",
+                "command": r"C:\Users\user\OneDrive\Desktop\MCP II\.venv\Scripts\agentic_terminal.exe",
                 "args": []
             }
         }
     }
 )
-
 
 mcp.mount(terminal_proxy)
 
