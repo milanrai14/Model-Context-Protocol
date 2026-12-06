@@ -63,4 +63,8 @@ async def list_all_tools():
 if __name__ == "__main__": 
     asyncio.run(list_all_tools())
     #Run the MCP Server
-    mcp.run(transport="streamable-http", host="0.0.0.0", port=8080)
+    mcp.run(
+        transport="streamable-http",
+        host="127.0.0.1",
+        port=8070
+    )
