@@ -22,22 +22,33 @@ async def process(path: str):
 
 
 # Mount the tools to the MCP Instance
-mcp.mount(
-    FastMCP.as_proxy({
-        "mcpServer": {
-            "ddg_mcp": {"command": "uvx", "args": ["duckduckgo-mcp-server"]}, 
-            "agentic_terminal": {"command":"uvx", "args": ["agentic-terminal-mcp-server"]}
+# Mount DuckDuckGo MCP Server
+ddg_proxy = create_proxy(
+    {
+        "mcpServers": {
+            "ddg_mcp": {
+                "command": "uvx",
+                "args": ["duckduckgo-mcp-server"]
+            }
         }
-    })
+    }
 )
 
-mcp.mount(
-    FastMCP.as_proxy({
-        "mcpServer": {
-            "agentic_terminal": {"command":"uvx", "args": ["agentic-terminal"]}
+mcp.mount(ddg_proxy)
+
+# Mount Agentic Terminal MCP Server
+terminal_proxy = create_proxy(
+    {
+        "mcpServers": {
+            "agentic_terminal": {
+                "command": "uvx",
+                "args": ["agentic-terminal"]
+            }
         }
-    })
+    }
 )
+
+mcp.mount(terminal_proxy)
 
 
 
