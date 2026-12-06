@@ -17,3 +17,14 @@ async def process(path: str):
     #Simulate processing the fetched data
     '''You can perfrom some data transformation here'''
     return {"processed_data": f"Data has been processed at path: {path}"}
+
+
+# Mount the tools to the MCP Instance
+mcp.mount(
+    FastMCP.as_proxy({
+        "mcpServer": {
+            "ddg_mcp": {"command": "uvx", "args": ["duckduckgo-mcp-server"]}, 
+            "agentic_terminal": {"command":"uvx", "args": ["agentic-terminal-mcp-server"]}
+        }
+    })
+)
