@@ -1,4 +1,6 @@
 from fastmcp import FastMCP
+from fastmcp.server import create_proxy
+
 import asyncio
 mcp = FastMCP()
 
@@ -42,4 +44,3 @@ mcp.mount(
 if __name__ == "__main__": 
     #Run the MCP Server
     mcp.run(transport="streamable-http", host="0.0.0.0", port=8070)
-    
