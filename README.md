@@ -44,35 +44,21 @@ Model-Context-Protocol/
 ├── src/
 │   └── mcp_ii/
 │       │
-│       ├── CH-1_CreateMCP/
+│       ├── CH1_CreateMCP/
 │       │   ├── __init__.py
 │       │   ├── 1_first_mcpserver_stdio.py
 │       │   ├── 2_python_client.py
 │       │   └── 3_langchain_client.py
 │       │
-│       ├── CH-2_HTTP_MCP/
+│       ├── CH2_HTTP_MCP/
 │       │   ├── 1_http_mcp_server.py
 │       │   ├── 2_langchain_client.py
 │       │   └── tests.py
 │       │
-│       ├── CH-3_ThirdParty_MCPs/
+│       ├── CH3_ThirdParty_MCPs/
 │       │   ├── community_mcp.py
 │       │   └── tavily_mcp.py
-│       │
-│       ├── CH-4_PyPI_MCP/
-│       │   ├── 1_test_package.py
-│       │   └── 2_client.py
-│       │
-│       ├── CH-5_MCP_Gateway/
-│       │   └── gateway.py
-│       │
-│       ├── CH-6_MCP_Docker/
-│       │   ├── Dockerfile
-│       │   ├── requirements.txt
-│       │   └── app/
-│       │       └── gateway.py
-│       │
-│       ├── MCP_PYPI/
+│       ├── CH4_MCP_PYPI/
 │       │   ├── pyproject.toml
 │       │   ├── README.md
 │       │   └── src/
@@ -81,6 +67,8 @@ Model-Context-Protocol/
 │       │           ├── main.py
 │       │           └── tools.py
 │       │
+│       ├── CH-5_MCP_Gateway/
+│           └── gateway.py
 │       
 │           
 │
@@ -88,6 +76,7 @@ Model-Context-Protocol/
 ├── uv.lock
 ├── .gitignore
 ├── package.json
+├── LICENSE
 ├── .python-version
 └── README.md
 ```
